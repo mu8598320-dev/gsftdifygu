@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>𝗙𝗜𝗥𝗘 𝗞𝗜𝗡𝗚 𝗚𝗟𝗢𝗥𝗬 — Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,sans-serif}
+html,body{min-height:100%;background:#021024;color:#eee}
+body{
+    background:
+        radial-gradient(ellipse 80% 60% at 20% 0%, rgba(0, 119, 255,.10), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 80% 100%, rgba(56, 189, 248,.06), transparent 55%),
+        #010B19;
+    min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.card{
+    width:100%;max-width:400px;padding:36px 30px;border-radius:18px;
+    background:linear-gradient(180deg,#051B3A,#021024);
+    border:1px solid #0F3460;
+    box-shadow:0 30px 80px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.02);
+}
+.logo-row{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.logo-box{
+    width:52px;height:52px;border-radius:14px;
+    background:linear-gradient(135deg,#38BDF8,#0077FF);
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;color:#000;box-shadow:0 0 30px rgba(0, 119, 255,.4);
+}
+.brand-name{font-family:Orbitron,sans-serif;font-size:20px;font-weight:900;letter-spacing:2px;color:#fff}
+.brand-sub{color:#666;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-top:3px}
+.tabs{display:flex;gap:6px;padding:4px;border-radius:12px;background:#021024;border:1px solid #0A2547;margin-bottom:20px}
+.tab{flex:1;padding:11px;border:0;background:transparent;color:#666;font-size:12px;font-weight:800;letter-spacing:1.5px;border-radius:9px;cursor:pointer;text-transform:uppercase;transition:.2s}
+.tab.active{color:#000;background:linear-gradient(90deg,#38BDF8,#0077FF);box-shadow:0 4px 20px rgba(0, 119, 255,.3)}
+.field{position:relative;margin-bottom:12px}
+.field i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#444;font-size:14px}
+.field input{width:100%;padding:14px 16px 14px 42px;border-radius:11px;border:1px solid #0F3460;background:#0f0f0f;color:#fff;font-size:14px;outline:none;transition:.2s}
+.field input:focus{border-color:#38BDF8;box-shadow:0 0 0 3px rgba(0, 119, 255,.1)}
+.btn{width:100%;margin-top:6px;padding:15px;border:0;border-radius:11px;cursor:pointer;font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#000;background:linear-gradient(90deg,#38BDF8,#0077FF);box-shadow:0 10px 30px rgba(0, 119, 255,.25);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(0, 119, 255,.4)}
+.err{min-height:16px;text-align:center;margin-top:10px;color:#ff4d4d;font-size:12px;font-weight:700}
+.foot{margin-top:22px;padding-top:16px;border-top:1px solid #0A2547;text-align:center;color:#444;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+#confirm-field{display:none}
+/* Smoky black and warm bone sign-in */
+:root{--smoke:#03132B;--olive:#565449;--bone:#BAE6FD;--floral:#F0F8FF}
+html,body{background:radial-gradient(ellipse at 12% 8%,rgba(8, 42, 88,.5),transparent 43%),radial-gradient(ellipse at 92% 92%,rgba(123,130,100,.18),transparent 38%),linear-gradient(145deg,#03132B,#24241e 55%,#041630);color:var(--floral)}
+.card{max-width:430px;padding:38px 34px;border-radius:24px;background:linear-gradient(145deg,rgba(8, 42, 88,.58),rgba(24,25,19,.9));border:1px solid rgba(56, 189, 248,.22);box-shadow:0 32px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(22px);animation:loginIn .6s cubic-bezier(.2,.8,.2,1) both}
+.logo-box{background:linear-gradient(135deg,#38BDF8,#BAE6FD);color:#041630;box-shadow:0 10px 30px rgba(56, 189, 248,.24)}.brand-name{color:#F0F8FF}.brand-sub{color:#94A3B8}
+.tabs{background:rgba(2, 16, 36,.52);border-color:rgba(56, 189, 248,.17)}.tab{color:#b8b5a9}.tab.active{color:#041630;background:linear-gradient(110deg,#38BDF8,#BAE6FD);box-shadow:0 5px 18px rgba(56, 189, 248,.2)}
+.field i{color:#aaa797}.field input{background:rgba(2, 16, 36,.62);border-color:rgba(56, 189, 248,.2);color:#F0F8FF}.field input::placeholder{color:#8e8d82}.field input:focus{border-color:#38BDF8;box-shadow:0 0 0 3px rgba(56, 189, 248,.13)}
+.btn{color:#041630;background:linear-gradient(110deg,#38BDF8,#BAE6FD);box-shadow:0 10px 28px rgba(56, 189, 248,.19)}.btn:hover{box-shadow:0 14px 36px rgba(56, 189, 248,.28)}.foot{border-color:rgba(56, 189, 248,.16);color:#a9a697}
+@keyframes loginIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:480px){.card{padding:30px 23px;border-radius:21px}}
+/* Shared espresso / olive / emerald / violet palette */
+:root{--olive:#0077FF;--gold:#38BDF8;--gold-light:#e3d89b;--emerald:#54dda0;--violet:#60A5FA;--espresso:#120f0a}
+html,body{background:radial-gradient(ellipse at 13% 5%,rgba(164,143,77,.2),transparent 42%),radial-gradient(ellipse at 87% 90%,rgba(109,70,184,.11),transparent 36%),linear-gradient(145deg,#100d08,#1c160e 55%,#100d08);color:#E0F2FE}
+.card{background:linear-gradient(145deg,rgba(6, 32, 68,.84),rgba(2, 16, 36,.95));border-color:rgba(56, 189, 248,.18);box-shadow:0 32px 90px rgba(0,0,0,.52),inset 0 1px rgba(186, 230, 253,.07);backdrop-filter:blur(24px)}.logo-box{background:linear-gradient(140deg,#041E42,#0077FF 62%,#38BDF8);color:#E0F2FE;box-shadow:0 10px 30px rgba(0, 119, 255,.2)}.brand-name{color:#E0F2FE}.brand-sub{color:#7DD3FC}
+.tabs{background:rgba(12,9,6,.58);border-color:rgba(56, 189, 248,.15)}.tab{color:#a99d7d}.tab.active{color:#21180d;background:linear-gradient(110deg,#0077FF,#d3c580);box-shadow:0 5px 18px rgba(0, 119, 255,.2)}.field i{color:#7DD3FC}.field input{background:rgba(12,9,6,.72);border-color:rgba(56, 189, 248,.16);color:#E0F2FE}.field input:focus{border-color:#38BDF8;box-shadow:0 0 0 3px rgba(201,189,123,.12)}.btn{background:linear-gradient(110deg,#0056CC,#0077FF 56%,#d3c580);color:#21180d;box-shadow:0 10px 28px rgba(0, 119, 255,.18)}.btn:hover{box-shadow:0 14px 36px rgba(0, 119, 255,.28)}.foot{border-color:rgba(56, 189, 248,.14);color:#a99d7d}.err{color:#e4a293}
+.logo-box{overflow:hidden;background:#021024}.logo-box img{display:block;width:100%;height:100%;object-fit:contain;padding:1px;background:#021024}
+:root{--legacy-cyan:#38BDF8;--legacy-blue:#38BDF8;--accent-violet:#60A5FA}
+html,body{background:radial-gradient(ellipse at 84% 13%,rgba(61,134,219,.12),transparent 32%),radial-gradient(ellipse at 9% 86%,rgba(52,192,181,.08),transparent 30%),radial-gradient(ellipse at 87% 90%,rgba(109,70,184,.11),transparent 36%),radial-gradient(ellipse at 13% 5%,rgba(164,143,77,.2),transparent 42%),linear-gradient(145deg,#100d08,#1c160e 55%,#100d08)}
+.card{border-color:rgba(56, 189, 248,.18);box-shadow:0 32px 90px rgba(0,0,0,.52),inset 0 1px rgba(186, 230, 253,.07),0 0 36px rgba(56, 189, 248,.035)}.logo-box{overflow:hidden;background:#021024}.logo-box img{display:block;width:100%;height:100%;object-fit:contain;padding:1px;background:#021024}
+.tab.active{background:linear-gradient(105deg,#0056CC,#0077FF 38%,#38BDF8 64%,#0077FF 100%)}.btn{background:linear-gradient(105deg,#0056CC 0%,#0077FF 32%,#38BDF8 58%,#0077FF 82%,#38BDF8 100%);box-shadow:0 10px 28px rgba(0, 119, 255,.18),0 0 24px rgba(56, 189, 248,.07)}.field input:focus{border-color:#38BDF8;box-shadow:0 0 0 3px rgba(56, 189, 248,.12)}.logo-box{box-shadow:0 10px 30px rgba(0, 119, 255,.2),0 0 22px rgba(56, 189, 248,.09)}.foot{border-color:rgba(56, 189, 248,.14)}
+:root{--bg:#03132B;--panel:#24241e;--olive:#565449;--bone:#BAE6FD;--floral:#F0F8FF;--line:rgba(56, 189, 248,.2)}
+html,body{background:radial-gradient(ellipse at 14% 6%,rgba(8, 42, 88,.34),transparent 42%),radial-gradient(ellipse at 90% 90%,rgba(56, 189, 248,.08),transparent 34%),linear-gradient(145deg,#03132B,#1b1c16 56%,#03132B);color:#F0F8FF}
+.card{background:linear-gradient(145deg,rgba(8, 42, 88,.38),rgba(3, 20, 46,.96));border-color:rgba(56, 189, 248,.2);box-shadow:0 32px 90px rgba(0,0,0,.52),inset 0 1px rgba(224, 242, 254,.06)}.logo-box{background:#03132B;box-shadow:0 10px 30px rgba(56, 189, 248,.13)}.logo-box img{object-fit:contain;object-position:center center;padding:0;transform:none}.brand-name{color:#F0F8FF}.brand-sub,.foot{color:#94A3B8}.tabs{background:rgba(2, 16, 36,.65);border-color:rgba(56, 189, 248,.18)}.tab{color:#94A3B8}.tab.active{color:#03132B;background:linear-gradient(135deg,#BAE6FD,#F0F8FF);box-shadow:0 5px 18px rgba(56, 189, 248,.17)}.field i{color:#94A3B8}.field input{background:rgba(2, 16, 36,.82);border-color:rgba(56, 189, 248,.2);color:#F0F8FF}.field input:focus{border-color:#BAE6FD;box-shadow:0 0 0 3px rgba(56, 189, 248,.12)}.btn{background:linear-gradient(135deg,#BAE6FD,#F0F8FF);color:#03132B;box-shadow:0 10px 28px rgba(56, 189, 248,.18)}.btn:hover{box-shadow:0 14px 36px rgba(56, 189, 248,.25)}.foot{border-color:rgba(56, 189, 248,.16)}
+/* Unified smoky glass button finish */
+button, input[type="button"], input[type="submit"] {
+  background: linear-gradient(135deg, rgba(56, 189, 248,.13), rgba(8, 42, 88,.34)) !important;
+  color: #F0F8FF;
+  border: 1px solid rgba(224, 242, 254,.22) !important;
+  box-shadow: inset 0 1px 0 rgba(224, 242, 254,.12), 0 8px 22px rgba(0,0,0,.18);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+button:hover:not(:disabled), input[type="button"]:hover, input[type="submit"]:hover {
+  background: linear-gradient(135deg, rgba(224, 242, 254,.2), rgba(56, 189, 248,.16)) !important;
+  border-color: rgba(224, 242, 254,.43) !important;
+  box-shadow: inset 0 1px 0 rgba(224, 242, 254,.2), 0 10px 28px rgba(56, 189, 248,.12);
+  transform: translateY(-1px);
+}
+button:active:not(:disabled), input[type="button"]:active, input[type="submit"]:active { transform: translateY(0) scale(.98); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+.btn-gold, .lg-btn, .launch-btn, .btn-restart, .notice-btn, .btn.primary {
+  background: linear-gradient(135deg, rgba(224, 242, 254,.9), rgba(56, 189, 248,.72)) !important;
+  color: #041630 !important;
+  border-color: rgba(224, 242, 254,.72) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 9px 26px rgba(56, 189, 248,.17);
+}
+.btn-violet, .btn-stop, .btn-squad, .nav-btn, .tab, .copy, .copy-small, .password-toggle, .btn-act, .btn-details, .btn-delete, .btn-danger, .btn.danger {
+  background: linear-gradient(135deg, rgba(8, 42, 88,.46), rgba(2, 16, 36,.62)) !important;
+  color: #F0F8FF;
+}
+.btn-delete, .btn-danger, .btn.danger { border-color: rgba(187,129,116,.38) !important; color: #e8b2a5; }
+/* Clear, high-contrast login controls */
+.tabs{gap:8px;padding:5px;background:rgba(12,12,10,.9);border:1px solid rgba(56, 189, 248,.3);box-shadow:inset 0 1px 5px rgba(0,0,0,.5)}
+.tabs .tab{min-height:42px;border-radius:9px!important;background:rgba(8, 42, 88,.24)!important;border:1px solid rgba(56, 189, 248,.32)!important;color:#e7e1d5!important;box-shadow:none!important;letter-spacing:1.2px;font-size:11px}
+.tabs .tab:hover{background:rgba(56, 189, 248,.14)!important;border-color:rgba(224, 242, 254,.55)!important;color:#F0F8FF!important;transform:translateY(-1px)}
+.tabs .tab.active{background:linear-gradient(135deg,#F0F8FF,#BAE6FD)!important;border-color:#F0F8FF!important;color:#041630!important;box-shadow:0 4px 16px rgba(56, 189, 248,.24),inset 0 1px rgba(255,255,255,.8)!important}
+form .btn#submit-btn{min-height:50px;margin-top:12px;border:1px solid rgba(224, 242, 254,.86)!important;border-radius:12px;background:linear-gradient(135deg,#F0F8FF 0%,#BAE6FD 58%,#c3b99f 100%)!important;color:#041630!important;font-size:13px;font-weight:900;letter-spacing:1.5px;box-shadow:0 10px 26px rgba(56, 189, 248,.2),inset 0 1px rgba(255,255,255,.9)!important}
+form .btn#submit-btn:hover{background:linear-gradient(135deg,#fff 0%,#e6dfd0 58%,#BAE6FD 100%)!important;box-shadow:0 13px 32px rgba(56, 189, 248,.3),inset 0 1px rgba(255,255,255,.95)!important;transform:translateY(-2px)}
+form .btn#submit-btn i{margin-right:7px}
+/* Brighter, lively smoky-olive login theme */
+body{background:radial-gradient(ellipse at 18% 10%,rgba(154,150,131,.34),transparent 42%),radial-gradient(ellipse at 84% 82%,rgba(56, 189, 248,.16),transparent 35%),radial-gradient(ellipse at 68% 8%,rgba(192,198,166,.12),transparent 28%),linear-gradient(145deg,#041630,#292a22 52%,#041630);background-size:150% 150%;animation:loginGlow 18s ease-in-out infinite alternate}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(56, 189, 248,.08),transparent 55%);animation:loginHalo 8s ease-in-out infinite alternate}
+.card{background:linear-gradient(145deg,rgba(8, 42, 88,.67),rgba(32,33,26,.94));border-color:rgba(224, 242, 254,.3);box-shadow:0 32px 90px rgba(0,0,0,.42),inset 0 1px rgba(224, 242, 254,.13),0 0 42px rgba(56, 189, 248,.07)}
+.logo-box{border:1px solid rgba(224, 242, 254,.42);box-shadow:0 0 25px rgba(56, 189, 248,.2)}
+.field input{background:rgba(2, 16, 36,.74);border-color:rgba(56, 189, 248,.32)}.field input:focus{border-color:#F0F8FF;box-shadow:0 0 0 3px rgba(56, 189, 248,.2),0 0 18px rgba(56, 189, 248,.1)}
+.foot{color:#BAE6FD;border-color:rgba(224, 242, 254,.2)}
+@keyframes loginGlow{from{background-position:0% 0%}to{background-position:100% 100%}}@keyframes loginHalo{from{opacity:.45;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+/* Smoky-black card surfaces */
+.card{background:linear-gradient(145deg,#24241e 0%,#041630 54%,#03132B 100%)!important;border-color:rgba(56, 189, 248,.3);box-shadow:0 32px 90px rgba(0,0,0,.58),inset 0 1px rgba(224, 242, 254,.11),0 0 34px rgba(56, 189, 248,.045)}
+/* Mobile login layout */
+@media(max-width:600px){
+  body{min-height:100svh;padding: max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))}
+  .card{width:min(100%,430px);padding:clamp(24px,7vw,32px) clamp(18px,6vw,26px);border-radius:22px}
+  .logo-row{gap:11px;margin-bottom:22px}.logo-box{width:48px;height:48px;flex:0 0 48px;border-radius:14px}
+  .brand-name{font-size:clamp(16px,4.5vw,19px);letter-spacing:1.2px}.brand-sub{font-size:9px;letter-spacing:1.4px}
+  .tabs{gap:7px;margin-bottom:18px}.tabs .tab{min-height:46px;padding:10px 8px;font-size:11px}
+  .field{margin-bottom:11px}.field input{min-height:48px;font-size:16px}
+  form .btn#submit-btn{min-height:52px;margin-top:10px}
+  .foot{margin-top:19px;padding-top:14px;font-size:9px;letter-spacing:1.15px}
+}
+
+/* === EMBLEM FIX: full photo frame-er moddhe (no crop) === */
+img[src*="logo.png"], img[src*="guild-emblem"]{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  padding:0!important;
+  margin:0!important;
+  transform:none!important;
+  background:#021024!important;
+}
+.tb-logo,.logo,.logo-box,.tb-ic,.lg-ic,.gc-avatar,.ch-avatar,.gi-av{overflow:hidden!important}
+
+/* === EMBLEM SIZE LOCK === */
+.tb-logo,.logo,.logo-box,.tb-ic,.lg-ic,.gc-avatar,.ch-avatar,.gi-av{
+  flex:0 0 auto!important;
+  aspect-ratio:1/1!important;
+  box-sizing:border-box!important;
+  min-width:var(--em-size,0)!important;
+}
+.tb-logo{--em-size:36px}.logo{--em-size:46px}.logo-box{--em-size:52px}
+.tb-ic{--em-size:42px}.lg-ic{--em-size:48px}.gc-avatar{--em-size:56px}
+.ch-avatar{--em-size:54px}.gi-av{--em-size:46px}
+@media(max-width:480px){.tb-logo{--em-size:34px}.logo-box{--em-size:48px}.gc-avatar{--em-size:48px}}
+
+/* === FIRE KING ELECTRIC NAVY & ICE CYAN LOGO THEME === */
+:root {
+  --bg: #021024 !important;
+  --panel: #051B3A !important;
+  --panel2: #03132B !important;
+  --card: #051B3A !important;
+  --line: rgba(56, 189, 248, 0.16) !important;
+  --line2: rgba(56, 189, 248, 0.32) !important;
+  --text: #F0F8FF !important;
+  --dim: #94A3B8 !important;
+  --muted: #64748B !important;
+  --gold: #38BDF8 !important;
+  --gold2: #7DD3FC !important;
+  --bone: #BAE6FD !important;
+  --cyan: #38BDF8 !important;
+  --blue: #0077FF !important;
+  --amber: #38BDF8 !important;
+}
+html, body {
+  background-color: #021024 !important;
+  background-image:
+    radial-gradient(ellipse 75% 50% at 15% 0%, rgba(0, 119, 255, 0.22), transparent 58%),
+    radial-gradient(ellipse 65% 45% at 88% 12%, rgba(56, 189, 248, 0.16), transparent 55%),
+    radial-gradient(ellipse 60% 45% at 50% 100%, rgba(0, 119, 255, 0.14), transparent 60%),
+    linear-gradient(160deg, #010B19 0%, #021024 48%, #041936 100%) !important;
+  color: #F0F8FF !important;
+}
+.logo, .logo-box, .tb-logo, .lg-ic, .tb-ic, .gi-av, .ch-avatar, .gc-avatar {
+  background: #021024 !important;
+  border-color: rgba(56, 189, 248, 0.55) !important;
+  box-shadow: 0 0 22px rgba(0, 119, 255, 0.38), inset 0 0 10px rgba(56, 189, 248, 0.2) !important;
+}
+img[src*="logo.png"] {
+  background: #021024 !important;
+}
+
+</style>
+</head>
+<body>
+<div class="card">
+    <div class="logo-row">
+        <div class="logo-box"><img src="/assets/logo.png" alt="FIRE KING GLORY"></div>
+        <div>
+            <div class="brand-name">𝗙𝗜𝗥𝗘 𝗞𝗜𝗡𝗚 𝗚𝗟𝗢𝗥𝗬</div>
+            <div class="brand-sub">Bot Control Panel</div>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('login',this)">Login</button>
+        <button class="tab" onclick="switchTab('register',this)">Sign Up</button>
+    </div>
+
+    <form onsubmit="submitForm(event)">
+        <div class="field"><i class="fa-solid fa-user"></i>
+            <input id="username" type="text" placeholder="Username" autocomplete="off" required>
+        </div>
+        <div class="field"><i class="fa-solid fa-lock"></i>
+            <input id="password" type="password" placeholder="Password" autocomplete="off" required>
+        </div>
+        <div class="field" id="confirm-field"><i class="fa-solid fa-lock"></i>
+            <input id="confirm" type="password" placeholder="Confirm Password" autocomplete="off">
+        </div>
+        <div id="err" class="err"></div>
+        <button class="btn" type="submit" id="submit-btn">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </button>
+    </form>
+
+    <div class="foot">𝗙𝗜𝗥𝗘 𝗞𝗜𝗡𝗚 𝗚𝗟𝗢𝗥𝗬 SYSTEM</div>
+</div>
+
+<script>
+let mode = "login";
+
+function switchTab(m, btn){
+    mode = m;
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("submit-btn").innerHTML = m === "login"
+        ? '<i class="fa-solid fa-right-to-bracket"></i> Sign In'
+        : '<i class="fa-solid fa-user-plus"></i> Create Account';
+    document.getElementById("confirm-field").style.display = m === "register" ? "block" : "none";
+    document.getElementById("err").innerText = "";
+    document.getElementById("confirm").value = "";
+}
+
+async function submitForm(e){
+    e.preventDefault();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    const err = document.getElementById("err");
+    err.innerText = "";
+
+    if(mode === "register"){
+        const confirm = document.getElementById("confirm").value;
+        if(password !== confirm){
+            err.innerText = "❌ Password doesn't match!";
+            return;
+        }
+    }
+
+    try{
+        const r = await fetch("/api/auth/" + mode, {
+            method:"POST", headers:{"Content-Type":"application/json"},
+            body: JSON.stringify({username, password})
+        });
+        const d = await r.json();
+        if(d.ok){
+            if(mode === "register"){
+                const r2 = await fetch("/api/auth/login", {
+                    method:"POST", headers:{"Content-Type":"application/json"},
+                    body: JSON.stringify({username, password})
+                });
+                const d2 = await r2.json();
+                if(d2.ok){ location.href = "/dashboard"; return; }
+            } else {
+                location.href = "/dashboard"; return;
+            }
+        }
+        err.innerText = d.error || "Failed";
+    }catch(ex){ err.innerText = "Network error"; }
+}
+</script>
+</body>
+</html>
